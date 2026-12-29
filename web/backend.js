@@ -3,13 +3,16 @@ import * as ort from "./ort/ort.wasm.min.mjs";
 import { SIZE, checkQuality, overlay, preprocess } from "./pipeline.js";
 
 const MAX_PIXELS = 50_000_000;
-const config = await (await fetch("./model.json")).json();
 ort.env.wasm.wasmPaths = new URL("./ort/", import.meta.url).href;
 ort.env.wasm.numThreads = 1; // threads need headers that GitHub Pages cannot send
 
 let session;
+let config;
 
 async function load(report) {
+  report("Loading the model");
+  // not awaited at the top of the file: that would leave the buttons dead until it arrived
+  config = await (await fetch("./model.json")).json();
   const response = await fetch("./model.onnx");
   if (!response.ok) throw new Error(`model: ${response.status}`);
   const chunks = [];
