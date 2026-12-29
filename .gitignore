@@ -1,0 +1,10 @@
+data/
+models/
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# shows dataset photographs, which belong to their original authors
+results/gradcam.png

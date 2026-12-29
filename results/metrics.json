@@ -1,0 +1,781 @@
+{
+ "models": {
+  "small_cnn": {
+   "n": 660,
+   "accuracy": 0.8303030303030303,
+   "macro_precision": 0.8305474213087705,
+   "macro_recall": 0.8227455377521569,
+   "macro_f1": 0.8232297003051208,
+   "macro_auc": 0.9630987653751713,
+   "ece": 0.05066269609837709,
+   "confusion_matrix": [
+    [
+     178,
+     0,
+     5,
+     1
+    ],
+    [
+     3,
+     138,
+     8,
+     15
+    ],
+    [
+     13,
+     5,
+     100,
+     33
+    ],
+    [
+     10,
+     8,
+     11,
+     132
+    ]
+   ],
+   "per_class": {
+    "cataract": {
+     "precision": 0.8725490196078431,
+     "sensitivity": 0.967391304347826,
+     "specificity": 0.9453781512605042,
+     "f1": 0.9175257731958762,
+     "auc": 0.9934120387285349,
+     "n": 184
+    },
+    "diabetic_retinopathy": {
+     "precision": 0.9139072847682119,
+     "sensitivity": 0.8414634146341463,
+     "specificity": 0.9737903225806451,
+     "f1": 0.8761904761904762,
+     "auc": 0.9750811369000787,
+     "n": 164
+    },
+    "glaucoma": {
+     "precision": 0.8064516129032258,
+     "sensitivity": 0.6622516556291391,
+     "specificity": 0.9528487229862476,
+     "f1": 0.7272727272727273,
+     "auc": 0.9416073589299887,
+     "n": 151
+    },
+    "normal": {
+     "precision": 0.7292817679558011,
+     "sensitivity": 0.8198757763975155,
+     "specificity": 0.9018036072144289,
+     "f1": 0.7719298245614035,
+     "auc": 0.9422945269420829,
+     "n": 161
+    }
+   },
+   "accuracy_ci95": [
+    0.771583892211951,
+    0.8784390012029973
+   ],
+   "macro_f1_ci95": [
+    0.7678170398017389,
+    0.8554030572828537
+   ],
+   "screening": {
+    "threshold": 0.5,
+    "sensitivity": 0.9178356713426854,
+    "specificity": 0.8074534161490683,
+    "auc": 0.9422945269420829
+   },
+   "val_macro_f1": 0.838830945548064,
+   "accuracy_without_tta": 0.8348484848484848,
+   "temperature": 0.7,
+   "ece_before_calibration": 0.05521937446216736,
+   "screening_tuned": {
+    "threshold": 0.15922617282099727,
+    "sensitivity": 0.9759519038076152,
+    "specificity": 0.42857142857142855,
+    "auc": 0.9422945269420829
+   },
+   "review_below": 0.5698805495538132,
+   "confident_share": 0.8909090909090909,
+   "confident_accuracy": 0.8792517006802721,
+   "coverage": [
+    {
+     "threshold": 0.25,
+     "coverage": 1.0,
+     "accuracy": 0.8303030303030303
+    },
+    {
+     "threshold": 0.3,
+     "coverage": 1.0,
+     "accuracy": 0.8303030303030303
+    },
+    {
+     "threshold": 0.35,
+     "coverage": 1.0,
+     "accuracy": 0.8303030303030303
+    },
+    {
+     "threshold": 0.4,
+     "coverage": 0.990909090909091,
+     "accuracy": 0.8379204892966361
+    },
+    {
+     "threshold": 0.45,
+     "coverage": 0.9803030303030303,
+     "accuracy": 0.8408037094281299
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 0.956060606060606,
+     "accuracy": 0.8541996830427893
+    },
+    {
+     "threshold": 0.55,
+     "coverage": 0.9121212121212121,
+     "accuracy": 0.872093023255814
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.8666666666666667,
+     "accuracy": 0.8933566433566433
+    },
+    {
+     "threshold": 0.65,
+     "coverage": 0.8181818181818182,
+     "accuracy": 0.9
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.7742424242424243,
+     "accuracy": 0.9080234833659491
+    },
+    {
+     "threshold": 0.75,
+     "coverage": 0.7257575757575757,
+     "accuracy": 0.9102296450939458
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.6727272727272727,
+     "accuracy": 0.9211711711711712
+    },
+    {
+     "threshold": 0.85,
+     "coverage": 0.6136363636363636,
+     "accuracy": 0.9358024691358025
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.5363636363636364,
+     "accuracy": 0.9519774011299436
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.4393939393939394,
+     "accuracy": 0.9758620689655172
+    }
+   ],
+   "accuracy_by_source": {
+    "augmented": {
+     "n": 204,
+     "accuracy": 0.9313725490196079
+    },
+    "eyepacs": {
+     "n": 164,
+     "accuracy": 0.8414634146341463
+    },
+    "hospital": {
+     "n": 24,
+     "accuracy": 0.6666666666666666
+    },
+    "odir": {
+     "n": 268,
+     "accuracy": 0.7611940298507462
+    }
+   },
+   "parameters_millions": 1.0
+  },
+  "resnet18": {
+   "n": 660,
+   "accuracy": 0.9212121212121213,
+   "macro_precision": 0.9181002192440054,
+   "macro_recall": 0.9173920756036361,
+   "macro_f1": 0.9170853193411316,
+   "macro_auc": 0.9891196913457434,
+   "ece": 0.01768268234040564,
+   "confusion_matrix": [
+    [
+     183,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     164,
+     0,
+     0
+    ],
+    [
+     4,
+     0,
+     131,
+     16
+    ],
+    [
+     8,
+     3,
+     20,
+     130
+    ]
+   ],
+   "per_class": {
+    "cataract": {
+     "precision": 0.9384615384615385,
+     "sensitivity": 0.9945652173913043,
+     "specificity": 0.9747899159663865,
+     "f1": 0.9656992084432717,
+     "auc": 0.9974881256850566,
+     "n": 184
+    },
+    "diabetic_retinopathy": {
+     "precision": 0.9820359281437125,
+     "sensitivity": 1.0,
+     "specificity": 0.9939516129032258,
+     "f1": 0.9909365558912386,
+     "auc": 0.9997910110149488,
+     "n": 164
+    },
+    "glaucoma": {
+     "precision": 0.8675496688741722,
+     "sensitivity": 0.8675496688741722,
+     "specificity": 0.9607072691552063,
+     "f1": 0.8675496688741722,
+     "auc": 0.9830859105634994,
+     "n": 151
+    },
+    "normal": {
+     "precision": 0.8843537414965986,
+     "sensitivity": 0.8074534161490683,
+     "specificity": 0.9659318637274549,
+     "f1": 0.8441558441558441,
+     "auc": 0.9761137181194688,
+     "n": 161
+    }
+   },
+   "accuracy_ci95": [
+    0.8895874436090225,
+    0.945320991847826
+   ],
+   "macro_f1_ci95": [
+    0.886757470069803,
+    0.9390839153652998
+   ],
+   "screening": {
+    "threshold": 0.5,
+    "sensitivity": 0.969939879759519,
+    "specificity": 0.8074534161490683,
+    "auc": 0.9761137181194687
+   },
+   "val_macro_f1": 0.9372634599349132,
+   "accuracy_without_tta": 0.9181818181818182,
+   "temperature": 0.8200000000000001,
+   "ece_before_calibration": 0.020946331872617262,
+   "screening_tuned": {
+    "threshold": 0.4308553827929109,
+    "sensitivity": 0.9779559118236473,
+    "specificity": 0.782608695652174,
+    "auc": 0.9761137181194687
+   },
+   "review_below": 0.8210164169693138,
+   "confident_share": 0.8939393939393939,
+   "confident_accuracy": 0.9627118644067797,
+   "coverage": [
+    {
+     "threshold": 0.25,
+     "coverage": 1.0,
+     "accuracy": 0.9212121212121213
+    },
+    {
+     "threshold": 0.3,
+     "coverage": 1.0,
+     "accuracy": 0.9212121212121213
+    },
+    {
+     "threshold": 0.35,
+     "coverage": 0.9984848484848485,
+     "accuracy": 0.9226100151745068
+    },
+    {
+     "threshold": 0.4,
+     "coverage": 0.996969696969697,
+     "accuracy": 0.9240121580547113
+    },
+    {
+     "threshold": 0.45,
+     "coverage": 0.9954545454545455,
+     "accuracy": 0.9254185692541856
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 0.9924242424242424,
+     "accuracy": 0.9267175572519084
+    },
+    {
+     "threshold": 0.55,
+     "coverage": 0.9787878787878788,
+     "accuracy": 0.93343653250774
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.9681818181818181,
+     "accuracy": 0.9389671361502347
+    },
+    {
+     "threshold": 0.65,
+     "coverage": 0.9484848484848485,
+     "accuracy": 0.9472843450479234
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.9318181818181818,
+     "accuracy": 0.9512195121951219
+    },
+    {
+     "threshold": 0.75,
+     "coverage": 0.9181818181818182,
+     "accuracy": 0.9537953795379538
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.9045454545454545,
+     "accuracy": 0.9597989949748744
+    },
+    {
+     "threshold": 0.85,
+     "coverage": 0.8742424242424243,
+     "accuracy": 0.9636048526863085
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.8227272727272728,
+     "accuracy": 0.9723756906077348
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.7621212121212121,
+     "accuracy": 0.9781312127236581
+    }
+   ],
+   "accuracy_by_source": {
+    "augmented": {
+     "n": 204,
+     "accuracy": 0.9803921568627451
+    },
+    "eyepacs": {
+     "n": 164,
+     "accuracy": 1.0
+    },
+    "hospital": {
+     "n": 24,
+     "accuracy": 0.9166666666666666
+    },
+    "odir": {
+     "n": 268,
+     "accuracy": 0.8283582089552238
+    }
+   },
+   "parameters_millions": 11.2
+  },
+  "resnet50": {
+   "n": 660,
+   "accuracy": 0.9181818181818182,
+   "macro_precision": 0.9149764841064006,
+   "macro_recall": 0.9148059231944589,
+   "macro_f1": 0.9142279199188015,
+   "macro_auc": 0.9873563106312044,
+   "ece": 0.0236236811389998,
+   "confusion_matrix": [
+    [
+     181,
+     0,
+     1,
+     2
+    ],
+    [
+     1,
+     163,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     132,
+     14
+    ],
+    [
+     5,
+     4,
+     22,
+     130
+    ]
+   ],
+   "per_class": {
+    "cataract": {
+     "precision": 0.9476439790575916,
+     "sensitivity": 0.9836956521739131,
+     "specificity": 0.9789915966386554,
+     "f1": 0.9653333333333334,
+     "auc": 0.9970200036536353,
+     "n": 184
+    },
+    "diabetic_retinopathy": {
+     "precision": 0.9702380952380952,
+     "sensitivity": 0.9939024390243902,
+     "specificity": 0.9899193548387096,
+     "f1": 0.9819277108433735,
+     "auc": 0.9990534028324154,
+     "n": 164
+    },
+    "glaucoma": {
+     "precision": 0.8516129032258064,
+     "sensitivity": 0.8741721854304636,
+     "specificity": 0.9548133595284872,
+     "f1": 0.8627450980392157,
+     "auc": 0.9788313665283181,
+     "n": 151
+    },
+    "normal": {
+     "precision": 0.8904109589041096,
+     "sensitivity": 0.8074534161490683,
+     "specificity": 0.9679358717434869,
+     "f1": 0.8469055374592834,
+     "auc": 0.9745204695104495,
+     "n": 161
+    }
+   },
+   "accuracy_ci95": [
+    0.8869096601712725,
+    0.944119698540209
+   ],
+   "macro_f1_ci95": [
+    0.8841611308458703,
+    0.9394624860774846
+   ],
+   "screening": {
+    "threshold": 0.5,
+    "sensitivity": 0.9679358717434869,
+    "specificity": 0.8074534161490683,
+    "auc": 0.9745204695104495
+   },
+   "val_macro_f1": 0.9309760678833536,
+   "accuracy_without_tta": 0.9166666666666666,
+   "temperature": 0.8899999999999999,
+   "ece_before_calibration": 0.015584361771605722,
+   "screening_tuned": {
+    "threshold": 0.25834351867288796,
+    "sensitivity": 0.9839679358717435,
+    "specificity": 0.7763975155279503,
+    "auc": 0.9745204695104495
+   },
+   "review_below": 0.8480293347578864,
+   "confident_share": 0.8924242424242425,
+   "confident_accuracy": 0.9558573853989814,
+   "coverage": [
+    {
+     "threshold": 0.25,
+     "coverage": 1.0,
+     "accuracy": 0.9181818181818182
+    },
+    {
+     "threshold": 0.3,
+     "coverage": 1.0,
+     "accuracy": 0.9181818181818182
+    },
+    {
+     "threshold": 0.35,
+     "coverage": 1.0,
+     "accuracy": 0.9181818181818182
+    },
+    {
+     "threshold": 0.4,
+     "coverage": 1.0,
+     "accuracy": 0.9181818181818182
+    },
+    {
+     "threshold": 0.45,
+     "coverage": 0.996969696969697,
+     "accuracy": 0.9209726443768997
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 0.9924242424242424,
+     "accuracy": 0.9221374045801527
+    },
+    {
+     "threshold": 0.55,
+     "coverage": 0.9848484848484849,
+     "accuracy": 0.9261538461538461
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.9772727272727273,
+     "accuracy": 0.9302325581395349
+    },
+    {
+     "threshold": 0.65,
+     "coverage": 0.9651515151515152,
+     "accuracy": 0.9356357927786499
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.953030303030303,
+     "accuracy": 0.9427662957074722
+    },
+    {
+     "threshold": 0.75,
+     "coverage": 0.9393939393939394,
+     "accuracy": 0.9451612903225807
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.9136363636363637,
+     "accuracy": 0.9485903814262023
+    },
+    {
+     "threshold": 0.85,
+     "coverage": 0.8924242424242425,
+     "accuracy": 0.9558573853989814
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.853030303030303,
+     "accuracy": 0.9626998223801065
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.7393939393939394,
+     "accuracy": 0.9774590163934426
+    }
+   ],
+   "accuracy_by_source": {
+    "augmented": {
+     "n": 204,
+     "accuracy": 0.9754901960784313
+    },
+    "eyepacs": {
+     "n": 164,
+     "accuracy": 0.9939024390243902
+    },
+    "hospital": {
+     "n": 24,
+     "accuracy": 0.875
+    },
+    "odir": {
+     "n": 268,
+     "accuracy": 0.832089552238806
+    }
+   },
+   "parameters_millions": 23.5
+  },
+  "efficientnet_b0": {
+   "n": 660,
+   "accuracy": 0.9136363636363637,
+   "macro_precision": 0.9115046374276897,
+   "macro_recall": 0.9096504543261055,
+   "macro_f1": 0.9093426857593159,
+   "macro_auc": 0.9860989299851612,
+   "ece": 0.030409592918390068,
+   "confusion_matrix": [
+    [
+     184,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     160,
+     1,
+     3
+    ],
+    [
+     7,
+     0,
+     132,
+     12
+    ],
+    [
+     7,
+     3,
+     24,
+     127
+    ]
+   ],
+   "per_class": {
+    "cataract": {
+     "precision": 0.9292929292929293,
+     "sensitivity": 1.0,
+     "specificity": 0.9705882352941176,
+     "f1": 0.9633507853403142,
+     "auc": 0.9986527219583485,
+     "n": 184
+    },
+    "diabetic_retinopathy": {
+     "precision": 0.9815950920245399,
+     "sensitivity": 0.975609756097561,
+     "specificity": 0.9939516129032258,
+     "f1": 0.9785932721712538,
+     "auc": 0.9990288158929976,
+     "n": 164
+    },
+    "glaucoma": {
+     "precision": 0.8407643312101911,
+     "sensitivity": 0.8741721854304636,
+     "specificity": 0.9508840864440079,
+     "f1": 0.8571428571428571,
+     "auc": 0.9747329525494737,
+     "n": 151
+    },
+    "normal": {
+     "precision": 0.8943661971830986,
+     "sensitivity": 0.7888198757763976,
+     "specificity": 0.969939879759519,
+     "f1": 0.8382838283828383,
+     "auc": 0.9719812295398249,
+     "n": 161
+    }
+   },
+   "accuracy_ci95": [
+    0.8798377172742655,
+    0.9403658068932398
+   ],
+   "macro_f1_ci95": [
+    0.8782655694801523,
+    0.9331838508762377
+   ],
+   "screening": {
+    "threshold": 0.5,
+    "sensitivity": 0.969939879759519,
+    "specificity": 0.7888198757763976,
+    "auc": 0.971981229539825
+   },
+   "val_macro_f1": 0.9200688716178114,
+   "accuracy_without_tta": 0.9045454545454545,
+   "temperature": 0.8899999999999999,
+   "ece_before_calibration": 0.019783550292268106,
+   "screening_tuned": {
+    "threshold": 0.29077897830263366,
+    "sensitivity": 0.9759519038076152,
+    "specificity": 0.7453416149068323,
+    "auc": 0.971981229539825
+   },
+   "review_below": 0.7898539182687491,
+   "confident_share": 0.9090909090909091,
+   "confident_accuracy": 0.94,
+   "coverage": [
+    {
+     "threshold": 0.25,
+     "coverage": 1.0,
+     "accuracy": 0.9136363636363637
+    },
+    {
+     "threshold": 0.3,
+     "coverage": 1.0,
+     "accuracy": 0.9136363636363637
+    },
+    {
+     "threshold": 0.35,
+     "coverage": 0.9984848484848485,
+     "accuracy": 0.9150227617602428
+    },
+    {
+     "threshold": 0.4,
+     "coverage": 0.996969696969697,
+     "accuracy": 0.9164133738601824
+    },
+    {
+     "threshold": 0.45,
+     "coverage": 0.996969696969697,
+     "accuracy": 0.9164133738601824
+    },
+    {
+     "threshold": 0.5,
+     "coverage": 0.9954545454545455,
+     "accuracy": 0.9162861491628614
+    },
+    {
+     "threshold": 0.55,
+     "coverage": 0.9893939393939394,
+     "accuracy": 0.9188361408882083
+    },
+    {
+     "threshold": 0.6,
+     "coverage": 0.9712121212121212,
+     "accuracy": 0.9204368174726989
+    },
+    {
+     "threshold": 0.65,
+     "coverage": 0.9590909090909091,
+     "accuracy": 0.9273301737756714
+    },
+    {
+     "threshold": 0.7,
+     "coverage": 0.9454545454545454,
+     "accuracy": 0.9310897435897436
+    },
+    {
+     "threshold": 0.75,
+     "coverage": 0.9257575757575758,
+     "accuracy": 0.9378068739770867
+    },
+    {
+     "threshold": 0.8,
+     "coverage": 0.9075757575757576,
+     "accuracy": 0.9415692821368948
+    },
+    {
+     "threshold": 0.85,
+     "coverage": 0.8651515151515151,
+     "accuracy": 0.9439579684763573
+    },
+    {
+     "threshold": 0.9,
+     "coverage": 0.8015151515151515,
+     "accuracy": 0.9584120982986768
+    },
+    {
+     "threshold": 0.95,
+     "coverage": 0.7045454545454546,
+     "accuracy": 0.9763440860215054
+    }
+   ],
+   "accuracy_by_source": {
+    "augmented": {
+     "n": 204,
+     "accuracy": 0.9803921568627451
+    },
+    "eyepacs": {
+     "n": 164,
+     "accuracy": 0.975609756097561
+    },
+    "hospital": {
+     "n": 24,
+     "accuracy": 0.9166666666666666
+    },
+    "odir": {
+     "n": 268,
+     "accuracy": 0.8246268656716418
+    }
+   },
+   "parameters_millions": 4.0
+  }
+ },
+ "source_only_accuracy": 0.6878787878787879,
+ "leaky_split": {
+  "accuracy": 0.9367088607594937,
+  "n": 632,
+  "test_images_related_to_training": 0.6408227848101266,
+  "accuracy_on_related": 0.945679012345679,
+  "accuracy_on_unrelated": 0.920704845814978
+ },
+ "best_on_validation": "resnet18"
+}

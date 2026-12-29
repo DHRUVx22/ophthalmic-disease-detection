@@ -1,0 +1,13 @@
+{
+ "arch": "resnet18",
+ "float32": {
+  "size_mb": 44.8,
+  "accuracy": 0.9181818181818182,
+  "cpu_ms_per_image": 10.1
+ },
+ "int8": {
+  "size_mb": 11.3,
+  "accuracy": 0.9181818181818182,
+  "cpu_ms_per_image": 2.3
+ }
+}

@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8.0
+onnx>=1.17
+onnxscript>=0.2
+onnxruntime>=1.20

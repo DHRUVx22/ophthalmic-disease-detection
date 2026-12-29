@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundus screening</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15'/><circle cx='16' cy='16' r='12' fill='%23c9602b'/><circle cx='22' cy='15' r='3' fill='%23ffe2a6'/></svg>">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Fundus screening</h1>
+  <p>Checks a retinal photograph for cataract, diabetic retinopathy and glaucoma.</p>
+</header>
+
+<main>
+  <section class="viewer" aria-label="Photograph">
+    <label class="lens" id="lens">
+      <input type="file" id="files" accept="image/jpeg,image/png" multiple>
+      <span class="prompt" id="prompt"><strong>Choose photographs</strong>or drop them here. JPG or PNG, up to {{ max_mb }} MB each.</span>
+      <img id="photo" alt="" hidden>
+      <img id="heat" alt="" hidden>
+    </label>
+    <div class="fade" id="fade" hidden>
+      <label for="mix">Photo</label>
+      <input type="range" id="mix" min="0" max="100" value="0" aria-label="Fade from photo to heatmap">
+      <span>Heatmap</span>
+    </div>
+  </section>
+
+  <section class="reading" id="reading" aria-live="polite">
+    <div id="empty">
+      <h2>No photograph yet</h2>
+      <p>Add one or more fundus photographs. Each one gets a result, a confidence and a heatmap of the area that drove the result.</p>
+      <p>Photographs are processed in memory and are not saved.</p>
+      {% if metrics %}
+      <p>On {{ metrics.n }} test photographs this model was right {{ '%.0f' % (metrics.accuracy * 100) }}% of the time.</p>
+      {% endif %}
+    </div>
+    <div id="result" hidden>
+      <p class="filename" id="filename"></p>
+      <h2 id="label"></h2>
+      <p class="advice" id="advice"></p>
+      <dl id="bars">
+        {% for key, name in labels.items() %}
+        <div data-class="{{ key }}"><dt>{{ name }}</dt><dd><i></i><b></b></dd></div>
+        {% endfor %}
+      </dl>
+      <ul id="notes"></ul>
+      <button type="button" id="print">Print this result</button>
+    </div>
+  </section>
+
+  <section class="queue" id="queue" hidden>
+    <div class="queue-head">
+      <h2>This session</h2>
+      <button type="button" id="csv">Download as CSV</button>
+    </div>
+    <ol id="list"></ol>
+  </section>
+</main>
+
+<footer>
+  <p>A student project, not a medical device. Do not use it to make decisions about anyone's care.</p>
+</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
