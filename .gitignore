@@ -8,3 +8,4 @@ venv/
 
 # shows dataset photographs, which belong to their original authors
 results/gradcam.png
+_site/

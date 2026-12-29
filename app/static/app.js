@@ -1,3 +1,5 @@
+import { analyse, prepare } from "./backend.js";
+
 const $ = (id) => document.getElementById(id);
 const items = [];
 let current = null;
@@ -7,10 +9,10 @@ const percent = (p) => `${(p * 100).toFixed(1)}%`;
 
 function advice(r) {
   if (!r.usable) return "The photograph failed a basic check, so this result is not reliable.";
-  if (r.prediction !== "normal" && r.needs_review) return "Signs of disease, but the model is unsure. Have a specialist look at it.";
-  if (r.prediction !== "normal") return "Signs of disease. Refer for an eye examination.";
-  if (r.needs_review) return "Probably normal, but not certain enough to rule disease out. Have a specialist look at it.";
-  return "No sign of the three diseases this model knows.";
+  if (r.prediction !== "normal" && r.needs_review) return "The model sees signs of disease, but is unsure. A person should look at this one.";
+  if (r.prediction !== "normal") return "The model sees signs of disease. Only an eye examination can confirm that.";
+  if (r.needs_review) return "Probably normal, but the model can't rule disease out. A person should look at this one.";
+  return "The model sees no sign of the three diseases it knows.";
 }
 
 function show(item) {
@@ -25,6 +27,7 @@ function show(item) {
   $("bars").hidden = !r;
   $("print").hidden = !r;
   $("notes").replaceChildren();
+  $("known").hidden = true;
   $("advice").className = "advice";
   if (!r) {
     $("label").textContent = item.error ? "Not analysed" : "Analysing";
@@ -44,6 +47,11 @@ function show(item) {
       row.classList.toggle("top", row.dataset.class === r.prediction);
       row.querySelector("i").style.setProperty("--p", percent(p));
       row.querySelector("b").textContent = percent(p);
+    }
+    $("known").hidden = !item.known;
+    if (item.known) {
+      const right = item.known === (r.prediction === "normal" ? "Healthy" : r.label);
+      $("known").textContent = `The model is ${right ? "right" : "wrong"} here. Real diagnosis: ${item.known.toLowerCase()}.`;
     }
     for (const note of r.quality_notes) {
       const li = document.createElement("li");
@@ -92,13 +100,9 @@ async function work() {
   while ((item = items.find((i) => !i.result && !i.error))) {
     if (!current || item.first) show(item);
     try {
-      const body = new FormData();
-      body.append("image", item.file);
-      const response = await fetch("/api/predict", { method: "POST", body });
-      const data = await response.json();
-      if (response.ok) item.result = data; else item.error = data.error;
-    } catch {
-      item.error = "The server did not answer. Check that it is still running, then add the photograph again.";
+      item.result = await analyse(item.file);
+    } catch (error) {
+      item.error = error.message;
     }
     if (item === current) show(item); else drawList();
   }
@@ -106,8 +110,8 @@ async function work() {
   running = false;
 }
 
-function add(files) {
-  [...files].forEach((file, i) => items.push({ file, first: i === 0 }));
+function add(files, known) {
+  [...files].forEach((file, i) => items.push({ file, known, first: i === 0 }));
   drawList();
   work();
 }
@@ -120,6 +124,12 @@ for (const type of ["dragover", "dragleave", "drop"]) {
     e.preventDefault();
     $("lens").classList.toggle("over", type === "dragover");
     if (type === "drop") add(e.dataTransfer.files);
+  });
+}
+for (const button of document.querySelectorAll("[data-sample]")) {
+  button.addEventListener("click", async () => {
+    const response = await fetch(button.dataset.sample);
+    add([new File([await response.blob()], button.dataset.sample.split("/").pop())], button.dataset.known);
   });
 }
 $("csv").addEventListener("click", () => {
@@ -137,4 +147,9 @@ $("csv").addEventListener("click", () => {
   link.download = "fundus-results.csv";
   link.click();
   URL.revokeObjectURL(link.href);
+});
+
+prepare((text) => {
+  $("status").textContent = text;
+  $("status").hidden = !text;
 });

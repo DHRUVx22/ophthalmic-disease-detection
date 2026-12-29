@@ -10,6 +10,7 @@ from .config import MODEL_DIR
 
 URL = "https://github.com/DHRUVx22/ophthalmic-disease-detection/releases/download/v1.0.0/"
 SHA256 = {
+    "web.onnx": "096dbc1d7d30630457332183e69bf68d678c45e0b77cf7ea1d5a017047445455",
     "resnet18.pt": "f3d87b4c242f92efca540d8256614e20fd457428dd81487cb3b920add1dc8b72",
     "resnet50.pt": "8eb26c9aa419aaf0519fd994b12cb5c11ce06ae862a7166bccc9faa737c63b49",
     "efficientnet_b0.pt": "e4d1f79a87657c35481fe8cde1fbbf62d04fc067328203d99fec51f0cef4878e",

@@ -18,6 +18,15 @@ from retina.preprocess import decode_rgb
 MAX_UPLOAD_MB = 20
 MAX_PIXELS = 50_000_000
 
+# file, caption, known diagnosis
+SAMPLES = [
+    ("healthy-left.jpg", "Healthy, left eye", "Healthy"),
+    ("healthy-right.jpg", "Healthy, right eye", "Healthy"),
+    ("background-retinopathy.jpg", "Early diabetic retinopathy", "Diabetic retinopathy"),
+    ("diabetic-retinopathy.jpg", "Diabetic retinopathy", "Diabetic retinopathy"),
+    ("proliferative-retinopathy.jpg", "Advanced diabetic retinopathy", "Diabetic retinopathy"),
+]
+
 
 def to_data_url(img):
     ok, buf = cv2.imencode(".jpg", cv2.cvtColor(img, cv2.COLOR_RGB2BGR),
@@ -42,7 +51,7 @@ def create_app(predictor=None):
 
     @app.get("/")
     def index():
-        return render_template("index.html", labels=LABELS, arch=predictor.arch,
+        return render_template("index.html", labels=LABELS, assets="static/", samples=SAMPLES,
                                metrics=load_metrics(predictor.arch), max_mb=MAX_UPLOAD_MB)
 
     @app.get("/api/health")

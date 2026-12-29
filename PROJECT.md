@@ -7,9 +7,11 @@ Everything about the project in one place: what it does, how the data was handle
 - [Preprocessing](#preprocessing)
 - [Models and training](#models-and-training)
 - [Results](#results)
+- [Photographs from elsewhere](#photographs-from-elsewhere)
 - [Heatmaps](#heatmaps)
 - [Using a prediction](#using-a-prediction)
 - [Web app and API](#web-app-and-api)
+- [Live demo](#live-demo)
 - [ONNX export](#onnx-export)
 - [Code layout](#code-layout)
 - [Tests](#tests)
@@ -142,6 +144,22 @@ Training the same ResNet50 on an ordinary random split gives 93.7%, against 91.8
 
 To reproduce it: `python -m retina.train --arch resnet50 --leaky-split`.
 
+## Photographs from elsewhere
+
+Five fundus photographs from Wikimedia Commons, none of them in the dataset ([credits](app/static/samples/CREDITS.md)). Probabilities are from ResNet18 in Python; the browser version can differ by a few points.
+
+| Photograph | Real diagnosis | Prediction | Confidence |
+|---|---|---|---|
+| healthy-left | Healthy | Diabetic retinopathy | over 99% |
+| healthy-right | Healthy | Diabetic retinopathy | over 99% |
+| background-retinopathy | Diabetic retinopathy | Glaucoma, flagged for review | 50% |
+| diabetic-retinopathy | Diabetic retinopathy | Glaucoma, flagged for review | 54% |
+| proliferative-retinopathy | Diabetic retinopathy | Diabetic retinopathy | 88% |
+
+One out of five. Five photographs are far too few for an accuracy figure, but two healthy eyes called diseased with near certainty is not bad luck. The likely reason is problem 3 above: in training, every diabetic retinopathy image came from one source and no healthy image did, so the model learned what those photographs look like as well as what the disease looks like. The confidence score gives no warning, because it was calibrated on images from the same dataset.
+
+I tried to train this out by randomising colour balance, saturation, gamma, sharpness and framing (`python -m retina.train --vary-camera`). ResNet18 trained that way still got one of the five right, still called both healthy eyes diabetic retinopathy (96% and 91%), and dropped from 92.1% to 88.8% on the test set. So the app uses the original model. Augmentation can't supply what is missing from the data: healthy and diabetic eyes taken with the same cameras.
+
 ## Heatmaps
 
 Grad-CAM on the last convolutional stage. These are averages over 60 correctly classified test images per class:
@@ -195,6 +213,36 @@ Errors return a matching status code and `{"error": "..."}`.
 
 There is no login and no rate limit. Put it behind something that has both before exposing it to the internet.
 
+## Live demo
+
+https://dhruvx22.github.io/ophthalmic-disease-detection/
+
+The same page as the Flask app, hosted on GitHub Pages with no server behind it. The browser downloads the model (11 MB) and a runtime (15 MB before compression) and does the rest itself, so photographs stay on the device.
+
+- `retina/export_web.py` builds the model. Resizing to 224, normalisation, averaging over flips, calibration and the heatmap are all inside the ONNX graph. For a network that ends in global average pooling and one linear layer, Grad-CAM equals a weighted sum of the last feature maps, so no gradients are needed.
+- `web/pipeline.js` repeats the preprocessing and image checks in JavaScript, following OpenCV's arithmetic.
+- `web/build.py` puts the site together. The page, styles and script come from `app/`. Only `backend.js` differs.
+- `.github/workflows/pages.yml` publishes it on every push to `main`.
+
+I ran all 660 test images through the page in Chrome and compared it with Python:
+
+| | Browser | Python |
+|---|---|---|
+| Accuracy | 92.3% | 92.1% |
+| Same prediction | 98.5% of images | |
+| Average difference in probability | 0.9 points | |
+| Time per photo (M3 Max) | about 0.4 s | |
+
+The differences come from JPEG decoding, rounding and the 8-bit model. They only change the answer on borderline images.
+
+To run it locally:
+
+```bash
+python -m retina.weights web.onnx
+python -m web.build
+python -m http.server -d _site
+```
+
 ## ONNX export
 
 `python -m retina.export --arch resnet18` writes a normal and an 8-bit version for devices without PyTorch.
@@ -223,7 +271,9 @@ retina/
   predict.py      predictor and command line tool
   export.py       ONNX and int8
   weights.py      downloads trained weights
-app/              Flask server, page, styles, script
+  export_web.py   model for the live demo
+app/              Flask server, page, styles, script, sample photographs
+web/              the browser version: pipeline, backend, build script
 tests/            pytest suite
 results/          split, metrics and figures
 ```
@@ -232,11 +282,11 @@ results/          split, metrics and figures
 
 ## Tests
 
-`python -m pytest` runs 25 tests on drawn images, so neither the dataset nor the weights are needed. One of them checks that no group crosses the committed split. GitHub Actions runs them on every push, then builds the Docker image and makes a prediction with it.
+`python -m pytest` runs 35 tests on drawn images and the sample photographs, so neither the dataset nor the weights are needed. One checks that no group crosses the committed split. Ten check that the JavaScript preprocessing matches the Python version (these need Node). GitHub Actions runs them on every push, then builds the Docker image and makes a prediction with it.
 
 ## Limitations
 
-- Never tested on photographs from outside this dataset. Expect lower accuracy on another camera.
+- It does not work reliably on photographs from other cameras. See [Photographs from elsewhere](#photographs-from-elsewhere).
 - The diabetic retinopathy result may largely reflect the source of the images.
 - One label per image. Real patients can have more than one condition.
 - Only three diseases. A normal result does not mean a healthy eye, and age-related macular degeneration, for example, is not covered.
@@ -247,8 +297,8 @@ results/          split, metrics and figures
 
 ## What I would do next
 
-1. Test on a set from elsewhere, such as Messidor-2 for diabetic retinopathy or REFUGE for glaucoma.
-2. Add diabetic retinopathy and normal images from the same source, to break the link between camera and class.
+1. Add healthy EyePACS images, and diabetic retinopathy images from other sources, to break the link between camera and class. This matters more than anything else here.
+2. Test on a full set from elsewhere, such as Messidor-2 for diabetic retinopathy or REFUGE for glaucoma.
 3. Move to multi-label training on the full ODIR-5K set.
 4. For glaucoma, crop around the optic disc and use a higher resolution there.
 5. Grade the severity of diabetic retinopathy with APTOS 2019.

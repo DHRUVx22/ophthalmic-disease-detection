@@ -1,0 +1,5 @@
+{
+ "model": "resnet18",
+ "screen_threshold": 0.4308553827929109,
+ "review_below": 0.8210164169693138
+}

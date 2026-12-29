@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fundus screening</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15'/><circle cx='16' cy='16' r='12' fill='%23c9602b'/><circle cx='22' cy='15' r='3' fill='%23ffe2a6'/></svg>">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ assets }}style.css">
 </head>
 <body>
 <header>
   <h1>Fundus screening</h1>
   <p>Checks a retinal photograph for cataract, diabetic retinopathy and glaucoma.</p>
+  <p class="warning"><strong>Not a medical device.</strong> A student project that makes mistakes, some of them confidently. Never use it to decide about anyone's care.</p>
 </header>
 
 <main>
@@ -32,15 +33,21 @@
     <div id="empty">
       <h2>No photograph yet</h2>
       <p>Add one or more fundus photographs. Each one gets a result, a confidence and a heatmap of the area that drove the result.</p>
+      {% if in_browser %}
+      <p>The model runs in this page. Your photographs never leave your device.</p>
+      {% else %}
       <p>Photographs are processed in memory and are not saved.</p>
-      {% if metrics %}
-      <p>On {{ metrics.n }} test photographs this model was right {{ '%.0f' % (metrics.accuracy * 100) }}% of the time.</p>
       {% endif %}
+      {% if metrics %}
+      <p>It was right on {{ '%.0f' % (metrics.accuracy * 100) }}% of {{ metrics.n }} test photographs from its own dataset, but does much worse on photographs from other cameras. The samples below show that.</p>
+      {% endif %}
+      <p id="status" role="status" hidden></p>
     </div>
     <div id="result" hidden>
       <p class="filename" id="filename"></p>
       <h2 id="label"></h2>
       <p class="advice" id="advice"></p>
+      <p class="known" id="known" hidden></p>
       <dl id="bars">
         {% for key, name in labels.items() %}
         <div data-class="{{ key }}"><dt>{{ name }}</dt><dd><i></i><b></b></dd></div>
@@ -49,6 +56,15 @@
       <ul id="notes"></ul>
       <button type="button" id="print">Print this result</button>
     </div>
+  </section>
+
+  <section class="samples">
+    <h2>Try a sample</h2>
+    <ul>
+      {% for file, name, known in samples %}
+      <li><button type="button" data-sample="{{ assets }}samples/{{ file }}" data-known="{{ known }}"><img src="{{ assets }}samples/{{ file }}" alt="">{{ name }}</button></li>
+      {% endfor %}
+    </ul>
   </section>
 
   <section class="queue" id="queue" hidden>
@@ -61,8 +77,9 @@
 </main>
 
 <footer>
-  <p>A student project, not a medical device. Do not use it to make decisions about anyone's care.</p>
+  <p><a href="https://github.com/DHRUVx22/ophthalmic-disease-detection">Code, results and limitations</a></p>
+  <p>Sample photographs: Mikael Häggström (CC0), National Eye Institute (public domain) and Hao et al. (CC BY 4.0). <a href="https://github.com/DHRUVx22/ophthalmic-disease-detection/blob/main/app/static/samples/CREDITS.md">Full credits</a></p>
 </footer>
-<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script type="module" src="{{ assets }}app.js"></script>
 </body>
 </html>
