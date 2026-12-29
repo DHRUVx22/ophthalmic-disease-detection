@@ -31,7 +31,7 @@ function show(item) {
   $("advice").className = "advice";
   if (!r) {
     $("label").textContent = item.error ? "Not analysed" : "Analysing";
-    $("advice").textContent = item.error || "This takes a second or two.";
+    $("advice").textContent = item.error || "The first photograph waits for the model to load. After that it takes a second or two.";
     $("advice").classList.toggle("alert", Boolean(item.error));
   } else {
     $("photo").src = r.images.input;

@@ -41,7 +41,6 @@
       {% if metrics %}
       <p>It was right on {{ '%.0f' % (metrics.accuracy * 100) }}% of {{ metrics.n }} test photographs from its own dataset, but does much worse on photographs from other cameras. The samples below show that.</p>
       {% endif %}
-      <p id="status" role="status" hidden></p>
     </div>
     <div id="result" hidden>
       <p class="filename" id="filename"></p>
@@ -56,6 +55,7 @@
       <ul id="notes"></ul>
       <button type="button" id="print">Print this result</button>
     </div>
+    <p id="status" role="status" hidden></p>
   </section>
 
   <section class="samples">
